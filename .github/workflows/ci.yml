@@ -18,7 +18,7 @@ jobs:
       - name: Check syntax with stock macOS Python
         run: |
           /usr/bin/python3 --version
-          /usr/bin/python3 -m py_compile mx_mission_control.py .agents/skills/mx-master-hidpp/scripts/probe_hidpp.py
+          /usr/bin/python3 -m py_compile mx_mission_control.py .agents/skills/mx-master-hidpp/scripts/probe_hidpp.py tests/test_mx_mission_control.py
 
       - name: Verify CLI flags and macOS framework loading
         run: |
@@ -26,4 +26,10 @@ jobs:
           /usr/bin/python3 mx_mission_control.py --help
           /usr/bin/python3 mx_mission_control.py install --help
           /usr/bin/python3 mx_mission_control.py trigger-test --help
+          /usr/bin/python3 -I mx_mission_control.py --version
+          /usr/bin/python3 -I mx_mission_control.py --help
           /usr/bin/python3 .agents/skills/mx-master-hidpp/scripts/probe_hidpp.py --help
+
+      - name: Run unit tests
+        run: |
+          /usr/bin/python3 -m unittest discover -s tests -v
