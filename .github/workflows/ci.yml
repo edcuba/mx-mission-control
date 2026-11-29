@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check syntax with stock macOS Python
+        run: |
+          /usr/bin/python3 --version
+          /usr/bin/python3 -m py_compile mx_mission_control.py .agents/skills/mx-master-hidpp/scripts/probe_hidpp.py
+
+      - name: Verify CLI flags and macOS framework loading
+        run: |
+          /usr/bin/python3 mx_mission_control.py --version
+          /usr/bin/python3 mx_mission_control.py --help
+          /usr/bin/python3 mx_mission_control.py install --help
+          /usr/bin/python3 mx_mission_control.py trigger-test --help
+          /usr/bin/python3 .agents/skills/mx-master-hidpp/scripts/probe_hidpp.py --help
